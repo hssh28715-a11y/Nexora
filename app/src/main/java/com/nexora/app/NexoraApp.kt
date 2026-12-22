@@ -1,42 +1,29 @@
 package com.nexora.app
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.nexora.app.ui.navigation.NexoraMainShell
+import com.nexora.app.ui.navigation.NexoraRoutes
+import com.nexora.app.ui.screens.OnboardingGraph
 import com.nexora.app.ui.theme.NexoraTheme
 
 @Composable
 fun NexoraApp() {
     NexoraTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background,
+        val rootNavController = rememberNavController()
+        NavHost(
+            navController = rootNavController,
+            startDestination = NexoraRoutes.Onboarding,
+            modifier = Modifier,
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(
-                    text = "NEXORA",
-                    style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Project foundation",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            composable(NexoraRoutes.Onboarding) {
+                OnboardingGraph(rootNavController)
+            }
+            composable(NexoraRoutes.Home) {
+                NexoraMainShell()
             }
         }
     }
