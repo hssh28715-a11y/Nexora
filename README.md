@@ -6,9 +6,9 @@ NEXORA is an original premium social platform for Android, built with Kotlin, Je
 
 ## Project status
 
-Stage 1, Project Foundation, establishes the Android app, build configuration, CI, and a minimal branded launch screen. Social and backend features are intentionally not included yet.
+Stage 2, Premium UI and Navigation, adds the branded Compose experience and local presentation fixtures. Authentication, social persistence, messaging delivery, video playback, and backend features are intentionally not included yet.
 
-**Build status: UNVERIFIED.** This environment cannot resolve Google's Android Maven and SDK download host; GitHub Actions is configured to install the SDK, build the app, and run tests on GitHub-hosted Ubuntu.
+**Build status: UNVERIFIED.** Stage 2 has not yet completed a successful build in this environment. A prior local build environment could not resolve Google's Android Maven and SDK download host, and a previous GitHub Actions run was held for required action. No APK is claimed for this stage.
 
 ## Requirements
 
@@ -40,6 +40,14 @@ The instrumented Compose launch-screen test needs an Android emulator or connect
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions runs unit tests, the instrumented UI test on an Android emulator, and the debug APK build; the APK is available as a workflow artifact.
 
+## Stage 2 experience
+
+- Dark luxury gold theme, custom NEXORA emblem, cinematic in-app splash, and welcome screen.
+- Functional Compose navigation for Home, Explore, Reels, Messages, Profile, and the central Create action.
+- Home, discovery, reels, profile, and conversation content is isolated under `preview/` and is strictly presentation data. Like/save toggles are local UI state only.
+- Create uses Android's system photo picker, creates a bounded local image preview, and keeps caption text in the current screen only. It does not publish or upload content.
+- Reels are image-based previews; playback is not implemented. Messaging previews are read-only; message delivery is not implemented.
+
 ## Android-phone workflow
 
 The source can be browsed and edited from GitHub on a phone. To build without a local computer, open the repository's **Actions** tab, run or inspect the Android CI workflow, then download the `nexora-debug-apk` artifact from its completed run. Android installation may require allowing APK installs from the browser or file manager.
@@ -49,7 +57,12 @@ The source can be browsed and edited from GitHub on a phone. To build without a 
 ```text
 app/
   src/main/java/com/nexora/app/       # Android entry point and Compose app
-  src/main/java/com/nexora/app/ui/    # Shared app theme
+    preview/                          # Local-only presentation fixtures
+    ui/branding/                      # NEXORA emblem and wordmark
+    ui/components/                    # Reusable Compose components
+    ui/navigation/                    # Routes and five-destination navigation
+    ui/screens/                       # Onboarding and Stage 2 screens
+    ui/theme/                         # Dark luxury gold design tokens
   src/androidTest/                    # Compose UI tests
 gradle/libs.versions.toml             # Central dependency and plugin versions
 .github/workflows/android.yml         # Build, test, and APK artifact workflow
